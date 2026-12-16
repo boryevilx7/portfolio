@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>gxn3sh::root</title>
+  <meta name="description" content="gxn3sh — CTF player and security enthusiast. Reverse engineering, pwn, web and crypto writeups, projects and notes."/>
+  <meta property="og:title" content="gxn3sh::root"/>
+  <meta property="og:description" content="CTF player and security enthusiast. Writeups, projects and notes."/>
+  <link rel="icon" href="favicon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script type="importmap">
+   { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <header class="container">
+    <a class="logo" href="./">
+      <span aria-hidden="true" class="logo-mark"></span>
+      gxn3sh
+      <span class="dot">::</span>
+      root
+    </a>
+    <nav>
+      <a class="active" href="./">home</a>
+      <a href="writeups.html">writeups</a>
+      <a href="projects.html">projects</a>
+    </nav>
+    <a class="btn sm ghost header-cta" href="#contact">contact</a>
+  </header>
+  <main class="container">
+    <section class="hero landing">
+      <div class="eyebrow">
+        <span class="sq"></span>
+        <span id="typed">ctf player · security enthusiast</span>
+        <span aria-hidden="true" class="caret"></span>
+      </div>
+      <h1 class="display">
+        Hunt flags.<br/>
+        Break <span class="hl">systems.</span>
+      </h1>
+      <p class="lead">
+        I'm <strong>gxn3sh</strong>. I reverse binaries, break web apps, and crack the crypto organizers swore was secure, then write up every solve so the next person learns the pattern.
+      </p>
+      <div class="cta-row">
+        <a class="btn px" href="writeups.html">read the writeups <span class="arr">→</span></a>
+        <a class="btn ghost" href="#projects">see projects</a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="n" id="stat-ctfs">0</span><span class="l">ctfs played</span></div>
+        <div><span class="n" id="stat-chals">0</span><span class="l">challenges solved</span></div>
+        <div><span class="n">#<span id="stat-best">0</span></span><span class="l">best finish</span></div>
+      </div>
+      <div id="hero-3d" class="hero-3d" aria-hidden="true"></div>
+    </section>
+
+    <section class="block" id="about">
+      <div class="sec-head"><span class="num">[01]</span> whoami</div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="big">Security enthusiast who reads <em>patterns before exploits</em>, from stripped binaries and odd HTTP behavior to homebrew crypto.</p>
+          <div class="about-text" style="margin-top:22px">
+            <p>Most of my time goes into CTFs: reverse engineering, binary exploitation, web and crypto. I like the slow part, where you understand a system well enough that the bug becomes obvious.</p>
+            <p>Outside competitions I build security tooling and small systems projects, and post notes on what I'm learning.</p>
+          </div>
+        </div>
+        <dl class="card specs reveal">
+          <dt>focus</dt><dd>web · crypto · forensic</dd>
+          <dt>ctfs</dt><dd id="spec-ctfs">—</dd>
+          <dt>writeups</dt><dd id="spec-writeups">—</dd>
+          <dt>web</dt><dd>Burp Suite · OWASP ZAP · sqlmap · ffuf · nuclei</dd>
+          <dt>crypto</dt><dd>CyberChef · SageMath · RsaCtfTool · Hashcat · John</dd>
+          <dt>forensic</dt><dd>Volatility · Autopsy · Wireshark · Binwalk · Foremost</dd>
+          <dt>daily drivers</dt><dd>Ghidra · GDB · pwntools · Burp</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block" id="record">
+      <div class="block-head">
+        <div>
+          <div class="sec-head"><span class="num">[02]</span> track record</div>
+          <h2 class="display">Results</h2>
+        </div>
+      </div>
+      <div id="podium" class="grid-3"></div>
+      <div class="table-wrap">
+        <table id="results"><thead><tr><th>CTF</th><th class="r">Rank</th><th class="c">Writeups</th><th></th></tr></thead><tbody></tbody></table>
+      </div>
+    </section>
+
+    <section class="block" id="featured">
+      <div class="block-head">
+        <div><div class="sec-head"><span class="num">[03]</span> featured writeups</div><h2 class="display">Selected solves</h2></div>
+        <a class="btn ghost sm" href="writeups.html">all <span id="w-count">0</span> writeups <span class="arr">→</span></a>
+      </div>
+      <div class="grid-3" id="featured"></div>
+    </section>
+
+    <section class="block" id="projects">
+      <div class="block-head">
+        <div><div class="sec-head"><span class="num">[04]</span> projects</div><h2 class="display">Things I built</h2></div>
+        <a class="btn ghost sm" href="projects.html">all projects <span class="arr">→</span></a>
+      </div>
+      <div class="grid-2" id="project-list"></div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="sec-head" style="justify-content:center"><span class="num">[05]</span> contact</div>
+      <h2 class="display">Need a teammate? <span style="color:var(--accent)">Let's talk.</span></h2>
+      <p class="lead">CTF team invites, security collabs, or just talking shop. DMs are open.</p>
+      <div class="cta-row" style="justify-content:center">
+        <a class="btn px" href="https://github.com/boryevilx7" target="_blank" rel="noopener">github <span class="arr">→</span></a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/gnanesh-v-315306326/" target="_blank" rel="noopener">linkedin</a>
+        <button class="btn ghost" id="discord" type="button">discord: @gxn3sh</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>&copy; <span id="year"></span> gxn3sh · hunting flags in root</span>
+    <span><a href="writeups.html">writeups</a> · <a href="projects.html">projects</a> · <a href="https://github.com/boryevilx7" target="_blank" rel="noopener">github</a></span>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/bg.js"></script>
+  <script src="js/hero-3d.js"></script>
+</body>
+</html>

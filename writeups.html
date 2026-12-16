@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Writeups — gxn3sh::root</title>
+  <meta name="description" content="CTF writeups: reverse engineering, binary exploitation, web, crypto, forensics."/>
+  <link rel="icon" href="favicon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <header class="container">
+    <a class="logo" href="./"><span class="logo-mark"></span>gxn3sh<span class="dot">::</span>root</a>
+    <nav><a href="./">home</a><a class="active" href="writeups.html">writeups</a><a href="projects.html">projects</a></nav>
+  </header>
+  <main class="container">
+    <section class="hero" style="padding-top:60px;padding-bottom:40px">
+      <div class="eyebrow"><span class="sq"></span><span>writeups</span></div>
+      <h1 class="display">CTF <span class="hl">Writeups</span></h1>
+      <p class="lead">One writeup per technique. Filter by CTF or category.</p>
+    </section>
+
+    <section class="block">
+      <div class="filters" id="filters">
+        <div class="filter-group">
+          <label>CTF</label>
+          <select id="ctf-filter"><option value="">All CTFs</option></select>
+        </div>
+        <div class="filter-group">
+          <label>Category</label>
+          <select id="cat-filter"><option value="">All Categories</option></select>
+        </div>
+        <div class="filter-group">
+          <label>Search</label>
+          <input type="search" id="search" placeholder="Title, tags..." aria-label="Search writeups"/>
+        </div>
+        <span id="result-count" class="result-count"></span>
+      </div>
+
+      <div class="grid-3" id="writeup-grid"></div>
+    </section>
+  </main>
+  <footer><span>&copy; <span id="year"></span> gxn3sh</span><span><a href="./">home</a> · <a href="projects.html">projects</a> · <a href="https://github.com/gxn3sh" target="_blank" rel="noopener">github</a></span></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/writeups.js"></script>
+  <script src="js/bg.js"></script>
+</body>
+</html>
